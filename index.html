@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg:#b3b5b8;--fg:#0c0d0e;--mut:#4c4f53;--acc:#4f8cff;--ease:cubic-bezier(.2,.8,.2,1);--mono:'JetBrains Mono Variable',ui-monospace,Menlo,Consolas,monospace}
-html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{font-family:'Space Grotesk Variable','Space Grotesk',system-ui,sans-serif;color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5;
   background:radial-gradient(1100px 700px at 75% -8%,#d3d5d7,transparent 60%),radial-gradient(900px 700px at -5% 45%,#9ea1a4,transparent 60%),var(--bg);background-attachment:fixed}
 ::selection{background:#0c0d0e;color:#b3b5b8}
@@ -22,6 +22,9 @@ a{color:inherit;text-decoration:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 section{position:relative}
+main{overflow-x:clip}
+/* ALL Voltrix logos: no background, sharp corners */
+img[src*="b2y0oAps"]{border-radius:0!important;background:none!important;box-shadow:none!important}
 .pl{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .h2{font-size:clamp(2rem,5.2vw,5.2rem);font-weight:300;letter-spacing:-.05em;line-height:.98}
 .lead{color:var(--mut);max-width:48ch}
@@ -39,14 +42,14 @@ section{position:relative}
 /* loader */
 #loader{position:fixed;inset:0;z-index:200;background:#b3b5b8;display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
 #loader.done{opacity:0;visibility:hidden}
-#loader img{width:72px;height:72px;border-radius:16px;animation:pulse 1.4s ease-in-out infinite}
+#loader img{width:72px;height:72px;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.35;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
 
 /* header */
 header.top{position:fixed;top:0;left:0;right:0;z-index:60;padding:12px 0;background:rgba(179,181,184,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700}
-.brand img{width:30px;height:30px;border-radius:8px}
+.brand img{width:30px;height:30px}
 .nav{display:flex;gap:26px;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .nav a{opacity:.6;transition:opacity .3s}.nav a:hover,.nav a.on{opacity:1}
 .hr{display:flex;align-items:center;gap:10px}
@@ -70,7 +73,6 @@ header .in{display:flex;align-items:center;justify-content:space-between;gap:16p
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative}
 .scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 
-/* Marco diagonale */
 .marq{overflow:hidden;padding:26px 0;border-block:1px solid rgba(0,0,0,.12);white-space:nowrap;transform:skewY(-2deg)}
 .marq div{display:inline-block;font-size:clamp(2rem,6vw,5rem);font-weight:300;letter-spacing:-.04em;will-change:transform}
 .marq span{margin:0 .5em;opacity:.35}
@@ -92,7 +94,8 @@ header .in{display:flex;align-items:center;justify-content:space-between;gap:16p
 @media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
 
 /* optimize */
-#optimize{height:330vh}
+#optimize{height:240vh;margin-bottom:-16vh}
+#options{padding-top:30px}
 .opt-pin{position:sticky;top:0;height:100svh;padding-top:70px}
 .opt-grid{height:100%;display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center;max-width:1300px;margin:0 auto;padding:0 20px 20px}
 .stagebox{position:relative;height:100%;max-height:82svh}
@@ -115,7 +118,7 @@ header .in{display:flex;align-items:center;justify-content:space-between;gap:16p
 #hSteps li{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);opacity:.55;transition:all .4s}
 #hSteps li::before{content:"○ "}#hSteps li.on{opacity:1;color:var(--fg)}#hSteps li.on::before{content:"● "}
 @media(max-width:900px){
-  #optimize{height:300vh}
+  #optimize{height:230vh;margin-bottom:-10vh}
   .opt-grid{grid-template-columns:1fr;grid-template-rows:42svh auto;align-items:start;gap:6px}
   .stagebox{height:42svh}
   #hud .hbig b{font-size:3.6rem}#hSteps,.pchint,.opt-title{display:none}
@@ -130,18 +133,27 @@ header .in{display:flex;align-items:center;justify-content:space-between;gap:16p
 .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 @media(max-width:900px){.split{grid-template-columns:1fr}}
 
-/* 3d carousels */
+/* 3d carousels — sharp corners, water reflection */
 .c3d{position:relative;perspective:1500px;perspective-origin:50% 35%;user-select:none;-webkit-user-select:none;touch-action:pan-y;padding-top:10px}
-.c3d-stage{position:relative;height:var(--sh);transform-style:preserve-3d}
-.c3d-card{position:absolute;left:50%;top:0;width:var(--cw);height:var(--chh);margin-left:calc(var(--cw) / -2);border-radius:16px;overflow:hidden;background:#0f1113;cursor:pointer;transition:transform .75s var(--ease),opacity .5s,filter .5s,box-shadow .5s;will-change:transform;box-shadow:0 35px 60px -25px rgba(0,0,0,.7)}
-.c3d-card.is-active{box-shadow:0 45px 80px -25px rgba(0,0,0,.8),0 0 60px -12px rgba(79,140,255,.5)}
+.c3d-stage{position:relative;height:var(--sh);transform-style:preserve-3d;margin-bottom:calc(var(--chh) * .62)}
+.c3d-card{position:absolute;left:50%;top:0;width:var(--cw);height:var(--chh);margin-left:calc(var(--cw) / -2);border-radius:0;cursor:pointer;transition:transform .75s var(--ease),opacity .5s,filter .5s;will-change:transform}
+.c3d-card .face{position:absolute;inset:0;overflow:hidden;border-radius:0;background:#0f1113;box-shadow:0 35px 60px -25px rgba(0,0,0,.7);transition:box-shadow .5s}
+.c3d-card.is-active .face{box-shadow:0 45px 80px -25px rgba(0,0,0,.8),0 0 60px -12px rgba(79,140,255,.45)}
 .c3d-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .c3d-card .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(8,9,10,.9));pointer-events:none}
 .c3d-card .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.28),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;mix-blend-mode:overlay}
 .c3d-card.is-active:hover .glare{opacity:1}
 .c3d-card .label{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;font-weight:600;font-size:15px}
 .c3d-card .label small{display:block;font-weight:500;font-size:11px;color:#9ca3af}
-.c3d-card .vx-badge{position:absolute;top:12px;left:12px;width:28px;height:28px;border-radius:7px;z-index:2}
+.c3d-card .vx-badge{position:absolute;top:12px;left:12px;width:28px;height:28px;border-radius:0;z-index:2;object-fit:contain;width:28px;height:28px}
+/* water reflection under every card */
+.c3d-card .refl{position:absolute;left:0;right:0;top:calc(100% + 4px);height:100%;overflow:hidden;transform:scaleY(-1);pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.18) 38%,transparent 66%);mask-image:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.18) 38%,transparent 66%);
+  filter:url(#ripple) blur(.6px) saturate(.9)}
+.c3d-card .refl .face{box-shadow:none;background:transparent}
+.c3d-card .refl .glare{display:none}
+.c3d-card.far .refl{display:none}
+.c3d-card .waterline{position:absolute;left:-6%;right:-6%;top:calc(100% + 2px);height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);opacity:.55;filter:blur(.4px);pointer-events:none}
 .c3d-arrow{position:absolute;top:calc(var(--sh) / 2);transform:translateY(-50%);z-index:200;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.45);backdrop-filter:blur(6px);transition:background .2s}
 .c3d-arrow:hover{background:rgba(255,255,255,.8)}
 .c3d-prev{left:0}.c3d-next{right:0}
@@ -151,10 +163,12 @@ header .in{display:flex;align-items:center;justify-content:space-between;gap:16p
 #gamesCarousel{--cw:250px;--chh:375px;--sh:400px}
 #launchersCarousel{--cw:300px;--chh:180px;--sh:200px}
 @media(max-width:767px){#gamesCarousel{--cw:180px;--chh:270px;--sh:295px}#launchersCarousel{--cw:230px;--chh:138px;--sh:160px}}
-#launchersCarousel .c3d-card{background:rgba(20,22,25,.85)}
+/* launcher logos: no background */
+#launchersCarousel .face{background:transparent!important;box-shadow:none!important}
+#launchersCarousel .c3d-card.is-active .face{box-shadow:none}
 .launcher-tile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .launcher-tile img{width:42%;max-height:62%;object-fit:contain}
-.launcher-tile .fallback{display:none;font-size:22px;font-weight:800;color:#fff}
+.launcher-tile .fallback{display:none;font-size:22px;font-weight:800;color:#0c0d0e}
 .game-info{text-align:center;margin-top:26px;transition:opacity .3s}.game-info.fading{opacity:0}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 10px;border-radius:9999px;background:rgba(255,255,255,.4)}
 .tag.premium{background:rgba(79,140,255,.25);color:#1d4fb8}
@@ -162,15 +176,27 @@ header .in{display:flex;align-items:center;justify-content:space-between;gap:16p
 /* shop */
 .shop-wrap{display:grid;grid-template-columns:240px 1fr;gap:1.5rem;align-items:start}
 .shop-products{display:flex;flex-direction:column;gap:.9rem}
-.shop-prod{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:.75rem;overflow:hidden;background:#0f1113;transition:all .25s;filter:grayscale(.6) brightness(.7);outline:2px solid transparent;outline-offset:2px}
+.shop-prod{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:0;overflow:hidden;background:#0f1113;transition:all .25s;filter:grayscale(.6) brightness(.7);outline:2px solid transparent;outline-offset:2px}
 .shop-prod img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .shop-prod:hover{filter:grayscale(.15) brightness(.9);transform:translateY(-2px)}
 .shop-prod.active{filter:none;outline-color:#4f8cff;box-shadow:0 14px 40px -14px rgba(79,140,255,.75)}
 .sp-cap{position:absolute;inset:auto 0 0 0;padding:.9rem .8rem .6rem;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.92))}
 .sp-cap b{display:block;color:#fff;font-size:.85rem;font-weight:700}.sp-cap small{color:#9ca3af;font-size:.68rem}
-.wifi-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,#1e3a8a,#0b1430 55%,#05070d);overflow:hidden}
-.wifi-art .fa-wifi{font-size:2.4rem;color:#fff;text-shadow:0 0 24px #4f8cff;margin-bottom:1.2rem}
-.wr{position:absolute;left:50%;top:44%;border:2px solid rgba(79,140,255,.45);border-radius:50%;transform:translate(-50%,-50%);animation:wpulse 3s ease-out infinite}
+.wifi-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#eceef0,#cfd2d6 62%,#b3b6bb);overflow:hidden}
+.wifi-art .rlogo{position:relative;z-index:1;height:68%;width:auto;color:#0c0d0e;margin-bottom:.9rem;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.zoom-btn{position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;display:grid;place-items:center;background:rgba(12,13,14,.85);color:#fff;font-size:12px;cursor:zoom-in;transition:transform .2s}
+.zoom-btn:hover{transform:scale(1.12)}
+.wr{position:absolute;left:50%;top:44%;border:2px solid rgba(12,13,14,.22);border-radius:50%;transform:translate(-50%,-50%);animation:wpulse 3s ease-out infinite}
+/* logo lightbox */
+.lbox{position:fixed;inset:0;z-index:150;display:none;background:rgba(179,181,184,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;touch-action:none}
+.lbox.on{display:block}
+.lb-stage{position:absolute;inset:0;display:grid;place-items:center;cursor:grab}
+.lb-stage:active{cursor:grabbing}
+#lbSvg{width:min(70vw,70vh*1.07);height:auto;color:#0c0d0e;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-select:none;pointer-events:none;filter:drop-shadow(0 20px 24px rgba(0,0,0,.25))}
+.lb-tools{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+.lb-tools .ibtn,.lb-close{background:rgba(12,13,14,.88);color:#fff;border-radius:0;width:42px;height:42px}
+.lb-close{position:absolute;top:20px;right:20px;z-index:2;display:grid;place-items:center}
+.lb-hint{position:absolute;left:50%;top:26px;transform:translateX(-50%);font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .wr2{animation-delay:1s}.wr3{animation-delay:2s}
 @keyframes wpulse{0%{width:60px;height:60px;opacity:.9}100%{width:240px;height:240px;opacity:0}}
 .shop-plans{display:flex;flex-direction:column;gap:.7rem}
@@ -216,6 +242,27 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conte
 </style>
 </head>
 <body>
+<!-- water ripple filter used by the reflections -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="ripple" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.05" numOctaves="2" seed="4" result="n">
+      <animate attributeName="baseFrequency" dur="11s" values="0.004 0.04;0.008 0.07;0.004 0.04" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- router logo, vector, transparent background (traced from your image) -->
+  <symbol id="router" viewBox="0 0 448 420">
+    <g fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="3">
+      <path d="M66 138C66 126 80 119 89 130L117 268 98 279Z"/>
+      <path d="M163 120C165 104 186 99 191 116L199 262 170 268Z"/>
+      <path d="M285 120C283 104 262 99 257 116L249 262 278 268Z"/>
+      <path d="M382 138C382 126 368 119 359 130L331 268 350 279Z"/>
+      <path fill-rule="evenodd" d="M60 312C58 300 76 290 112 280Q150 274 224 274T336 280C372 290 390 300 388 312 384 332 366 338 350 338H82C64 332 60 322 60 312ZM198 319h15v6h-15ZM220 319h15v6h-15ZM242 319h15v6h-15Z"/>
+      <path d="M82 338h22v6a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6ZM344 338h22v6a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6Z"/>
+    </g>
+    <path d="M36 345H412" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".7"/>
+  </symbol></defs></svg>
+
 <div id="loader"><img src="https://cdn.corenexis.com/f/b2y0oAps.png" alt=""></div>
 <canvas id="gl"></canvas>
 
@@ -233,7 +280,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conte
   </div>
 </div></header>
 
-<main id="diagonal-wrapper" style="transform-origin: top right; width: 100%; padding-bottom: 40px; perspective: 1500px;">
+<main id="diagonal-wrapper" style="width:100%;padding-bottom:40px">
 <section id="home" class="hero">
   <div class="giant" id="giant">VOLTRIX</div>
   <div class="badge reveal"><i class="dot"></i>v1.5.0 · Beta · Windows 10/11</div>
@@ -323,7 +370,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conte
 
 <section id="buy" class="sec"><div class="wrap" style="max-width:1000px">
   <div class="text-center mb-10 reveal">
-    <img src="https://cdn.corenexis.com/f/b2y0oAps.png" alt="" class="w-14 h-14 rounded-xl mx-auto mb-4" style="box-shadow:0 0 40px -6px rgba(79,140,255,.65)">
+    <img src="https://cdn.corenexis.com/f/b2y0oAps.png" alt="" class="w-14 h-14 mx-auto mb-4">
     <span class="pl">(06) Premium</span><h2 class="h2" style="margin:10px 0">Get a Premium license</h2>
     <p class="lead mx-auto" id="shopSub">Choose your access period for Rainbow Six Siege. Your license timer starts only after you activate the key in Voltrix.</p>
   </div>
@@ -331,7 +378,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conte
     <div class="shop-products" id="shopGames">
       <button class="shop-prod active" data-game="r6"><img src="https://cdn.akamai.steamstatic.com/steam/apps/359550/library_600x900_2x.jpg" onerror="this.onerror=null;this.src='https://cdn.akamai.steamstatic.com/steam/apps/359550/header.jpg'" alt="Rainbow Six Siege" loading="lazy"><span class="sp-cap"><b>Rainbow Six Siege</b><small>Game profile</small></span></button>
       <button class="shop-prod" data-game="cs2"><img src="https://cdn.akamai.steamstatic.com/steam/apps/730/library_600x900_2x.jpg" onerror="this.onerror=null;this.src='https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg'" alt="Counter-Strike 2" loading="lazy"><span class="sp-cap"><b>Counter-Strike 2</b><small>Game profile</small></span></button>
-      <button class="shop-prod" data-game="wifi"><span class="wifi-art"><span class="wr wr1"></span><span class="wr wr2"></span><span class="wr wr3"></span><i class="fa-solid fa-wifi"></i></span><span class="sp-cap"><b>Wi-Fi Optimizer</b><small>Network module</small></span></button>
+      <button class="shop-prod" data-game="wifi"><span class="wifi-art"><span class="wr wr1"></span><span class="wr wr2"></span><span class="wr wr3"></span><svg class="rlogo" viewBox="0 0 448 420" aria-label="Wi-Fi router"><use href="#router"/></svg><span class="zoom-btn" data-zoom role="button" tabindex="0" aria-label="Enlarge logo"><i class="fa-solid fa-magnifying-glass-plus"></i></span></span><span class="sp-cap"><b>Wi-Fi Optimizer</b><small>Network module</small></span></button>
     </div>
     <div>
       <div class="shop-plans" id="shopPlans">
@@ -371,7 +418,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conte
 
 <section id="download" class="sec"><div class="wrap" style="max-width:900px">
   <div class="card text-center reveal" style="padding:clamp(28px,6vw,64px)">
-    <img src="https://cdn.corenexis.com/f/b2y0oAps.png" alt="" class="w-12 h-12 rounded-xl mx-auto mb-5">
+    <img src="https://cdn.corenexis.com/f/b2y0oAps.png" alt="" class="w-12 h-12 mx-auto mb-5">
     <h2 class="h2" style="font-size:clamp(1.8rem,4vw,3.4rem)">Ready to transform your PC?</h2>
     <p class="lead mx-auto mt-3">Download Voltrix Optimizer for Windows 10 and 11. Unlock the maximum potential of your games in seconds.</p>
     <div class="dgrid">
@@ -388,9 +435,22 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conte
 </main>
 
 <footer><div class="wrap in">
-  <div class="flex items-center gap-3"><img src="https://cdn.corenexis.com/f/b2y0oAps.png" alt="" class="w-5 h-5 rounded"><b style="color:var(--fg)">Voltrix</b><span>© 2026</span></div>
+  <div class="flex items-center gap-3"><img src="https://cdn.corenexis.com/f/b2y0oAps.png" alt="" class="w-5 h-5"><b style="color:var(--fg)">Voltrix</b><span>© 2026</span></div>
   <div class="flex items-center gap-5"><a href="#features">Features</a><a href="#buy">Licenses</a><a href="#security">Security</a><button id="openTerms">Terms of Service</button><a href="#download">Download</a></div>
 </div></footer>
+
+<!-- logo lightbox -->
+<div id="logoBox" class="lbox" role="dialog" aria-label="Wi-Fi Optimizer logo">
+  <span class="lb-hint">Drag · Wheel / pinch to zoom · Double-click to reset</span>
+  <button class="lb-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="lb-stage" id="lbStage"><svg id="lbSvg" viewBox="0 0 448 420"><use href="#router"/></svg></div>
+  <div class="lb-tools">
+    <button class="ibtn" id="lbOut" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+    <button class="ibtn" id="lbIn" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+    <button class="ibtn" id="lbRst" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button>
+    <a class="ibtn" id="lbDl" aria-label="Download SVG" download="voltrix-router.svg" href="#"><i class="fa-solid fa-download"></i></a>
+  </div>
+</div>
 
 <!-- modals -->
 <div id="authModal" class="modal-backdrop"><div class="modal-content p-8" style="max-width:440px">
@@ -467,6 +527,27 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches)$$('[data-tilt]').forE
   el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${-y*8}deg) rotateY(${x*10}deg) translateZ(6px)`});
   el.addEventListener('mouseleave',()=>{el.style.transform=''})});
 
+/* ============================================================ DIAGONAL SCROLL
+   Scrolling down makes every block glide in diagonally: it enters from the lower-right and settles
+   to its place, then drifts slightly to the left while it leaves at the top. Uses the independent
+   CSS `translate` property so it never fights reveal / tilt transforms. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const sel='.hero,.stats,.sechead,.fgrid,.split>*,.shop-wrap,#appReviews,#security .grid,#download .card.text-center,.c3d,.game-info,.c3d-dots';
+  let els=[],tick=false;
+  const collect=()=>{els=$$(sel).filter(e=>!els.includes(e)||true)};collect();
+  function run(){tick=false;const vh=innerHeight,vw=innerWidth,k=vw<820?.09:.17;
+    for(const el of els){const r=el.getBoundingClientRect();
+      const p=r.top/vh;           /* 1 = just entering from bottom, 0 = at top */
+      let x=0;
+      if(p>.18)x=clamp((p-.18)/.82,0,1.15)*k*vw;                /* arrives from the right */
+      else if(p<0)x=clamp(p,-1,0)*.07*vw;                       /* leaves toward the left */
+      el.style.translate=x.toFixed(1)+'px 0';}
+  }
+  const req=()=>{if(!tick){tick=true;requestAnimationFrame(run)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);run();
+})();
+
 /* ============================================================ carousels */
 (function(){
 var STEAM='https://cdn.akamai.steamstatic.com/steam/apps/';
@@ -488,10 +569,14 @@ function gameImg(g){
 function Carousel(root,items,opt){
   var stage=root.querySelector('.c3d-stage'),dots=document.getElementById(opt.dots),idx=opt.start||0,n=items.length,timer=null,hover=false;
   var cards=items.map(function(it,i){
-    var c=document.createElement('div');c.className='c3d-card';c.innerHTML=opt.render(it)+'<div class="glare"></div>';
+    var c=document.createElement('div');c.className='c3d-card';
+    /* face (real card) + reflection copy on the "water" below + thin waterline */
+    c.innerHTML='<div class="face">'+opt.render(it)+'<div class="glare"></div></div>'
+      +'<div class="waterline"></div>'
+      +'<div class="refl" aria-hidden="true"><div class="face">'+opt.render(it)+'</div></div>';
     c.addEventListener('click',function(){if(i!==idx)go(i)});
     c.addEventListener('mousemove',function(e){if(i!==idx)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      c.style.transition='transform .12s ease-out';c.style.transform=c.dataset.base+' rotateX('+(-y*14)+'deg) rotateY('+(x*18)+'deg) scale(1.04)';c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%')});
+      c.style.transition='transform .12s ease-out';c.style.transform=c.dataset.base+' rotateX('+(-y*10)+'deg) rotateY('+(x*18)+'deg) scale(1.04)';c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%')});
     c.addEventListener('mouseleave',function(){c.style.transition='';c.style.transform=c.dataset.base});
     stage.appendChild(c);return c});
   var dotEls=items.map(function(it,i){var b=document.createElement('button');b.setAttribute('aria-label','Go to '+it.title);b.addEventListener('click',function(){go(i)});dots.appendChild(b);return b});
@@ -501,7 +586,7 @@ function Carousel(root,items,opt){
       var ry=a===0?0:-s*(opt.angle+(a-1)*6),tx=d*sp+(a>0?s*w*.12:0),tz=-a*opt.depth;
       var t='translateX('+tx+'px) translateZ('+tz+'px) rotateY('+ry+'deg)';
       c.dataset.base=t;c.style.transition='';c.style.transform=t;c.style.opacity=a>3?0:(1-a*.16);c.style.filter=a?'brightness('+(1-a*.25)+')':'none';
-      c.style.zIndex=100-a;c.style.pointerEvents=a>3?'none':'auto';c.classList.toggle('is-active',a===0)});
+      c.style.zIndex=100-a;c.style.pointerEvents=a>3?'none':'auto';c.classList.toggle('is-active',a===0);c.classList.toggle('far',a>2)});
     dotEls.forEach(function(b,i){b.classList.toggle('on',i===idx)});if(opt.onChange)opt.onChange(items[idx])}
   function go(i){idx=(i+n)%n;layout();restart()}
   function restart(){clearInterval(timer);if(opt.autoplay)timer=setInterval(function(){if(!hover&&!document.hidden)go(idx+1)},opt.autoplay)}
@@ -519,7 +604,7 @@ Carousel($('#gamesCarousel'),GAMES,{dots:'dotsContainer',start:2,angle:38,depth:
     $('#gameTags').innerHTML=tags.join('');gInfo.classList.remove('fading')},160)}});
 var lInfo=$('#launcherInfo');
 Carousel($('#launchersCarousel'),LAUNCHERS,{dots:'launcherDotsContainer',start:0,angle:40,depth:150,autoplay:3800,
-  render:function(l){return '<div class="launcher-tile"><img src="https://cdn.simpleicons.org/'+l.icon+'/ffffff" alt="'+esc(l.title)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="fallback">'+esc(l.title)+'</span></div>'},
+  render:function(l){return '<div class="launcher-tile"><img src="https://cdn.simpleicons.org/'+l.icon+'/0c0d0e" alt="'+esc(l.title)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="fallback">'+esc(l.title)+'</span></div>'},
   onChange:function(l){lInfo.classList.add('fading');setTimeout(function(){$('#launcherMainTitle').textContent=l.title;var st=$('#launcherMainStatus');st.textContent=l.status;st.className='text-xs mt-0.5 '+l.statusColor;lInfo.classList.remove('fading')},160)}});
 })();
 
@@ -549,6 +634,30 @@ $('#reviewForm').addEventListener('submit',function(e){e.preventDefault();
   paint();e.target.reset();setS(0);closeM(m)});
 })();
 
+/* ============================================================ router logo lightbox (zoom / pan / pinch) */
+(function(){
+  const box=$('#logoBox'),svg=$('#lbSvg'),stage=$('#lbStage');let s=1,tx=0,ty=0;const pts=new Map();let d0=0,s0=1;
+  const apply=()=>{svg.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
+  const setS=v=>{s=clamp(v,.4,12);if(s<=1){tx*=.5;ty*=.5}apply()};
+  const reset=()=>{s=1;tx=ty=0;apply()};
+  function open(){box.classList.add('on');document.body.style.overflow='hidden';reset();
+    const src='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 420" color="#0c0d0e">'+$('#router').outerHTML.replace(/<\/?symbol[^>]*>/g,'')+'</svg>';
+    $('#lbDl').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)}
+  function close(){box.classList.remove('on');document.body.style.overflow=''}
+  $$('[data-zoom],.rlogo').forEach(el=>{el.style.cursor='zoom-in';
+    el.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();open()},true);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();open()}})});
+  $('#lbClose').onclick=close;addEventListener('keydown',e=>{if(!box.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='+')setS(s*1.25);if(e.key==='-')setS(s/1.25);if(e.key==='0')reset()});
+  $('#lbIn').onclick=()=>setS(s*1.3);$('#lbOut').onclick=()=>setS(s/1.3);$('#lbRst').onclick=reset;
+  stage.addEventListener('dblclick',reset);
+  stage.addEventListener('wheel',e=>{e.preventDefault();setS(s*Math.exp(-e.deltaY*.0018))},{passive:false});
+  const dist=()=>{const v=[...pts.values()];return Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)||1};
+  stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();s0=s}});
+  stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+    if(pts.size===2)setS(s0*dist()/d0);else{tx+=dx;ty+=dy;apply()}});
+  const up=e=>pts.delete(e.pointerId);stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+})();
+
 /* ============================================================ optimizer HUD + orbit state */
 const OPTE={p:0,e:0},ORB={yaw:-.55,pitch:.12,zoom:1,vy:0,drag:false,engaged:false};
 const ftC=$('#ft'),ftX=ftC.getContext('2d'),FT=[],NS=120,stepLis=$$('#hSteps li');let lastS=0,lastH=0;
@@ -570,7 +679,7 @@ function updOpt(now){
     $('#hState').textContent=e<.3?'Stuttering':e<.85?'Tuning…':'Smooth';$('#hBar').style.width=(OPTE.p*100).toFixed(1)+'%';
     stepLis.forEach((li,i)=>li.classList.toggle('on',OPTE.p>.12+i*.19))}
 }
-/* orbit controls: drag = rotate, pinch / buttons / (engaged) wheel = zoom, double-click = reset */
+/* orbit controls */
 (function(){
   const st=$('#pcStage'),pts=new Map();let p0=0,z0=1;
   const dist=()=>{const v=[...pts.values()];return Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)||1};
@@ -595,7 +704,6 @@ function initGL(){
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,80);camera.position.set(0,0,11);
   const TANH=Math.tan(19*Math.PI/180);let halfW=6,halfH=3.8,ppu=100;
 
-  /* bright studio env */
   const envScene=new THREE.Scene();
   envScene.add(new THREE.Mesh(new THREE.SphereGeometry(30,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
     vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -606,13 +714,12 @@ function initGL(){
   const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(envScene,.025).texture;pm.dispose();
 
   const chrome=new THREE.MeshPhysicalMaterial({color:0xeceef1,metalness:1,roughness:.07,clearcoat:.5,clearcoatRoughness:.05,envMapIntensity:1.35});
-  const liquid=new THREE.MeshPhysicalMaterial({color:0xdfe3e8,metalness:1,roughness:.04,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.7});
 
-  /* hero logo */
+  /* hero logo — SHARP edges (no bevel) */
   const heroF=new THREE.Group();scene.add(heroF);
   const outer=LOGO[0],hole=LOGO[1],CX=255,CY=254,V=p=>new THREE.Vector2(p[0]-CX,-(p[1]-CY));
   const shape=new THREE.Shape(outer.map(V));shape.holes.push(new THREE.Path(hole.map(V)));
-  const lg=new THREE.ExtrudeGeometry(shape,{depth:46,bevelEnabled:true,bevelThickness:9,bevelSize:3.4,bevelSegments:7,curveSegments:1});lg.translate(0,0,-23);
+  const lg=new THREE.ExtrudeGeometry(shape,{depth:52,bevelEnabled:false,curveSegments:1});lg.translate(0,0,-26);
   const logoMesh=new THREE.Mesh(lg,chrome);logoMesh.scale.setScalar(3.5/437);heroF.add(logoMesh);
 
   /* ---------- light, detailed gaming PC ---------- */
@@ -641,26 +748,26 @@ function initGL(){
     const W=2.3,H=3.1,D=2.0;
     mk(B(W+.14,.16,D+.14),mW,0,-H/2-.08,0);mk(B(W+.14,.16,D+.14),mW,0,H/2+.08,0);
     for(const sx of[-1,1])for(const sz of[-1,1])mk(new THREE.CylinderGeometry(.07,.09,.12,16),mS,sx*(W/2-.1),-H/2-.2,sz*(D/2-.1));
-    for(let i=0;i<14;i++)mk(B(.05,.012,.5),mD,-.7+i*.1,H/2+.165,-.4);               /* top vents */
+    for(let i=0;i<14;i++)mk(B(.05,.012,.5),mD,-.7+i*.1,H/2+.165,-.4);
     mk(B(.12,H,.12),mW,-W/2,0,-D/2);mk(B(.12,H,.12),mW,W/2,0,-D/2);mk(B(.12,H,.12),mW,-W/2,0,D/2);
     mk(B(W,H,.05),mP,0,0,-D/2);mk(B(.05,H,D),mW,-W/2,0,0);
-    mk(B(.04,H*.78,D*.7),mP,-W/2+.1,.15,-.1);                                         /* motherboard */
+    mk(B(.04,H*.78,D*.7),mP,-W/2+.1,.15,-.1);
     mk(B(.06,.22,.9),mS,-W/2+.16,1.25,-.3);mk(B(.05,.4,.4),mS,-W/2+.16,-.4,.1);mk(B(.04,.1,.5),mD,-W/2+.15,.02,.35);
     for(let i=0;i<4;i++){mk(B(.04,.75,.05),mD,-W/2+.17,.92,.3+i*.1);mk(B(.045,.06,.05),mLed,-W/2+.17,1.32,.3+i*.1)}
     const pump=mk(new THREE.CylinderGeometry(.27,.27,.12,36),mS,-W/2+.2,.3,-.1);pump.rotation.z=Math.PI/2;
     const pr=mk(new THREE.TorusGeometry(.22,.022,8,48),mLed,-W/2+.27,.3,-.1);pr.rotation.y=Math.PI/2;
     const pd=mk(new THREE.CircleGeometry(.17,32),mD,-W/2+.268,.3,-.1);pd.rotation.y=Math.PI/2;
-    mk(B(.75,.14,1.55),mS,.05,H/2-.12,-.05);                                           /* radiator */
+    mk(B(.75,.14,1.55),mS,.05,H/2-.12,-.05);
     const finG=B(.77,.147,.012),fin=new THREE.InstancedMesh(finG,mD,32),dm=new THREE.Object3D();
     for(let i=0;i<32;i++){dm.position.set(.05,H/2-.12,-.78+i*.047);dm.updateMatrix();fin.setMatrixAt(i,dm.matrix)}rig.add(fin);
     [-.42,.32].forEach(z=>{const f=makeFan(.34,1);f.rotation.x=Math.PI/2;f.position.set(.05,H/2-.27,z)});
     tube([[-W/2+.25,.4,-.2],[-W/2+.45,1.1,-.5],[-.2,H/2-.25,-.65]],.035,mD);tube([[-W/2+.25,.2,.0],[-W/2+.5,.9,.3],[-.2,H/2-.25,.45]],.035,mD);
     [-.25,.47,1.19].forEach((y,i)=>{const f=makeFan(.3,i%2?-1:1);f.rotation.y=Math.PI/2;f.position.set(W/2-.14,y,-.62)});
-    mk(B(1.9,.5,.5),mW,.1,-.62,.62);mk(B(1.9,.03,.48),mS,.1,-.36,.62);mk(B(1.9,.03,.03),mLed,.1,-.4,.88);  /* GPU */
+    mk(B(1.9,.5,.5),mW,.1,-.62,.62);mk(B(1.9,.03,.48),mS,.1,-.36,.62);mk(B(1.9,.03,.03),mLed,.1,-.4,.88);
     mk(B(1.9,.04,.5),mS,.1,-.88,.62);
     [-.55,.1,.75].forEach(x=>{const f=makeFan(.21,1);f.position.set(x,-.62,.89)});
-    mk(B(W-.2,.46,D-.2),mW,0,-H/2+.31,0);                                              /* PSU shroud */
-    for(let i=0;i<7;i++)mk(B(.5,.02,.012),mD,-.6+i*.0+0,-H/2+.2+i*.05,D/2-.095);
+    mk(B(W-.2,.46,D-.2),mW,0,-H/2+.31,0);
+    for(let i=0;i<7;i++)mk(B(.5,.02,.012),mD,-.6,-H/2+.2+i*.05,D/2-.095);
     tube([[-.5,-1.0,-.1],[-.9,-.7,.1],[-W/2+.2,-.4,.4]],.045,mW);tube([[.3,-1.0,.2],[.9,-.85,.5],[1.0,-.4,.62]],.045,mW);
     mk(B(W,H,.02),mGl,0,0,D/2).renderOrder=5;mk(B(.02,H,D),mGl,W/2,0,0).renderOrder=5;
     const eg=new THREE.EdgesGeometry(B(W,H,D));rig.add(new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.7})));
@@ -671,26 +778,21 @@ function initGL(){
   function resize(){const w=innerWidth,h=innerHeight;mobile=w<820;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();halfH=TANH*camera.position.z;halfW=halfH*(w/h);ppu=h/(2*halfH)}
   addEventListener('resize',resize);resize();
   const heroEl=$('#heroLogo'),stageEl=$('#pcStage');
-  let lastN=0,slow=0,shown=false,pcA=0,fanA=0,dtAcc=0,hitch=0,hRX=0,hRY=0,pres=0,autoYaw=0,dYaw=0;
+  let lastN=0,slow=0,shown=false,fanA=0,dtAcc=0,hitch=0,hRX=0,hRY=0,pres=0,autoYaw=0,dYaw=0;
   const toW=(cx,cy)=>[(cx-innerWidth/2)/ppu,-(cy-innerHeight/2)/ppu];
 
   function step(now){
     const dt=Math.min(.05,(now-lastN)/1000||.016);lastN=now;
     if(dt>.034){if(++slow>50&&dpr>1){dpr=1;renderer.setPixelRatio(1);resize();slow=0}}else slow=Math.max(0,slow-1);
 
-    /* hero logo anchored to its DOM slot - MOVIMENTO DIAGONALE */
-    const hr=heroEl.getBoundingClientRect(),hv=hr.bottom>-40&&hr.top<innerHeight+40;heroF.visible=hv;
+    /* hero logo: follows its DOM slot AND glides diagonally with the scroll (down-right) */
+    const hr=heroEl.getBoundingClientRect(),hv=hr.bottom>-200&&hr.top<innerHeight+40;heroF.visible=hv;
     if(hv){const [x,y]=toW(hr.left+hr.width/2,hr.top+hr.height/2),S=hr.height/ppu/3.7;
-      // Movimento diagonale basato sullo scroll (destra e in basso)
-      const scrollOffset = window.scrollY * 0.001; 
-      heroF.position.set(x + scrollOffset * 2, y + scrollOffset * 2, 0);
-      heroF.scale.setScalar(S);
-      
-      // Rotazione fluida basata sul tempo (nessun mouse)
-      hRY = Math.sin(now * 0.0005) * 0.2;
-      hRX = Math.cos(now * 0.0005) * 0.1;
-      heroF.rotation.set(hRX, hRY, 0);
-    }
+      const sp=clamp(scrollY/innerHeight,0,1.2);
+      heroF.position.set(x+sp*halfW*.55,y-sp*halfH*.25,0);
+      heroF.scale.setScalar(S*(1-sp*.18));
+      hRY=Math.sin(now*.0005)*.25+sp*.9;hRX=Math.cos(now*.0005)*.1+sp*.25;
+      heroF.rotation.set(hRX,hRY,sp*-.25)}
 
     /* PC in the stage slot */
     const sr=stageEl.getBoundingClientRect(),sv=sr.bottom>0&&sr.top<innerHeight&&sr.height>40;
@@ -839,7 +941,6 @@ function paintHeader() {
 }
 
 // ===== Shop (Lemon Squeezy) =====
-// Paste here the checkout links of each variant (Lemon Squeezy > Products > Share).
 const CHECKOUT = {
   r6:   { day: "", week: "", month: "", lifetime: "" },
   cs2:  { day: "", week: "", month: "", lifetime: "" },
@@ -896,7 +997,6 @@ async function loadMyLicenses() {
   box.querySelectorAll(".lic-copy").forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.k); b.textContent = "Copied"; } catch (e) {} }));
 }
 
-// show OAuth errors returned in the URL (e.g. Discord)
 (() => { const q = new URLSearchParams(location.search + "&" + location.hash.slice(1));
   const err = q.get("error_description") || q.get("error");
   if (err) { history.replaceState(null, "", BACK); open("signin"); setTimeout(() => msg("Login failed: " + err.replace(/\+/g, " ")), 50); } })();
