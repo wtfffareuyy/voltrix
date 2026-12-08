@@ -233,7 +233,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conte
   </div>
 </div></header>
 
-<main style="transform: skewY(-1.5deg); transform-origin: top left; width: 100%; margin-top: 20px; padding-bottom: 40px;">
+<main id="diagonal-wrapper" style="transform-origin: top right; width: 100%; padding-bottom: 40px; perspective: 1500px;">
 <section id="home" class="hero">
   <div class="giant" id="giant">VOLTRIX</div>
   <div class="badge reveal"><i class="dot"></i>v1.5.0 · Beta · Windows 10/11</div>
@@ -681,7 +681,7 @@ function initGL(){
     /* hero logo anchored to its DOM slot - MOVIMENTO DIAGONALE */
     const hr=heroEl.getBoundingClientRect(),hv=hr.bottom>-40&&hr.top<innerHeight+40;heroF.visible=hv;
     if(hv){const [x,y]=toW(hr.left+hr.width/2,hr.top+hr.height/2),S=hr.height/ppu/3.7;
-      // Movimento diagonale basato sullo scroll
+      // Movimento diagonale basato sullo scroll (destra e in basso)
       const scrollOffset = window.scrollY * 0.001; 
       heroF.position.set(x + scrollOffset * 2, y + scrollOffset * 2, 0);
       heroF.scale.setScalar(S);
